@@ -70,22 +70,22 @@ export const HERO_SLIDES = [
     caption: "Well-Stocked Daily Essentials",
   },
   {
-    id: "storefront",
-    image: "/images/storefront.jpg",
-    alt: "Balram Kirana Store exterior storefront in Amdi, Ambedkar Nagar",
-    caption: "Your Neighbourhood Storefront",
-  },
-  {
     id: "produce",
-    image: "/images/gallery-produce.jpg",
+    image: "/images/hero-slide-3.jpg",
     alt: "Fresh seasonal fruits and vegetables at Balram Kirana Store",
     caption: "Fresh Fruits & Vegetables",
   },
   {
-    id: "counter",
-    image: "/images/gallery-counter.jpg",
-    alt: "Friendly service and billing counter at Balram Kirana Store",
-    caption: "Friendly & Helpful Service",
+    id: "storefront",
+    image: "/images/hero-slide-2.jpg",
+    alt: "Balram Kirana Store exterior storefront in Amdi, Ambedkar Nagar",
+    caption: "Your Neighbourhood Storefront",
+  },
+  {
+    id: "aisle",
+    image: "/images/gallery-aisle-2.jpg",
+    alt: "Bright and clean grocery aisle at Balram Kirana Store",
+    caption: "Bright & Clean Store Interior",
   },
 ] as const;
 

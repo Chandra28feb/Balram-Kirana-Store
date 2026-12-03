@@ -119,13 +119,30 @@ export function Navbar() {
             </p>
           </div>
 
-          <div className="hidden lg:flex items-center gap-3 text-[#132018]">
-            {/* 1. Open / Closed Status Badge */}
+          <div className="hidden lg:flex items-center gap-5 text-[#132018]">
+            {/* 1. Open Daily Store Hours */}
+            <div className="flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-full bg-[#edf3ef] text-[#0a3622] flex items-center justify-center shrink-0">
+                <ClockIcon className="w-4 h-4" />
+              </span>
+              <div className="leading-tight">
+                <p className="text-[12px] font-semibold text-[#132018]">
+                  {STORE_INFO.hoursLabel}
+                </p>
+                <p className="text-[12.5px] font-medium text-[#536358]">
+                  {STORE_INFO.hoursTime}
+                </p>
+              </div>
+            </div>
+
+            <span className="h-7 w-px bg-[#e5dfd0]" aria-hidden="true" />
+
+            {/* 2. Open / Closed Status */}
             <div
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide border ${
+              className={`inline-flex items-center gap-2 text-[13px] font-semibold ${
                 liveStatus && !liveStatus.isOpen
-                  ? "bg-[#fef2f2] text-[#9f1239] border-[#fecaca]"
-                  : "bg-[#e9f5ee] text-[#0a3622] border-[#bfe2cd]"
+                  ? "text-[#9f1239]"
+                  : "text-[#0a3622]"
               }`}
             >
               <span
@@ -144,30 +161,21 @@ export function Navbar() {
               </span>
             </div>
 
-            {/* 2. Separate Closes In / Opens In Countdown */}
-            <div
-              className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-1.5 tabular-nums leading-tight ${
-                liveStatus && !liveStatus.isOpen
-                  ? "bg-[#fef2f2]/70 border-[#fecaca]"
-                  : "bg-[#f8f6f1] border-[#e5dfd0]"
-              }`}
-            >
-              <span className="w-7 h-7 rounded-lg bg-white border border-[#e5dfd0] text-[#0a3622] flex items-center justify-center shrink-0">
-                <ClockIcon className="w-3.5 h-3.5" />
-              </span>
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-[#9e7a28]">
-                  {liveStatus && !liveStatus.isOpen ? "Opens In" : "Closes In"}
-                </p>
-                <p className="text-[13.5px] font-bold text-[#0a3622] tracking-tight">
-                  {liveStatus
-                    ? liveStatus.countdownText.replace(
-                        /^(Closes in|Opens in)\s+/,
-                        ""
-                      )
-                    : "7 AM – 8 PM"}
-                </p>
-              </div>
+            <span className="h-7 w-px bg-[#e5dfd0]" aria-hidden="true" />
+
+            {/* 3. Separate Closes In / Opens In Countdown */}
+            <div className="tabular-nums leading-tight">
+              <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[#9e7a28]">
+                {liveStatus && !liveStatus.isOpen ? "Opens In" : "Closes In"}
+              </p>
+              <p className="text-[13.5px] font-bold text-[#132018] tracking-tight">
+                {liveStatus
+                  ? liveStatus.countdownText.replace(
+                      /^(Closes in|Opens in)\s+/,
+                      ""
+                    )
+                  : "7 AM – 8 PM"}
+              </p>
             </div>
           </div>
 

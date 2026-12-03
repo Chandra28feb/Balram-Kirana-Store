@@ -36,12 +36,22 @@ export const STORE_INFO = {
     "https://maps.google.com/maps?q=26.358430340211378,82.87582526398725&z=15&output=embed",
   latitude: 26.358430340211378,
   longitude: 82.87582526398725,
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://balramkiranastore.in",
+  siteUrl:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "https://balram-kirana-store.onrender.com",
   /**
    * Future upgrade flag: set to true when online ordering / cart is enabled.
    */
   onlineOrderingEnabled: false,
 } as const;
+
+export const NEARBY_LANDMARKS = [
+  "In Ghatamtar",
+  "Near Smart Kisan Nursery",
+  "Near Nut Basti",
+  "Near Govind Sahab Mandir",
+  "Near Dadhi Chauk",
+] as const;
 
 export const NAV_LINKS = [
   { label: "Home", href: "#home" },
@@ -50,6 +60,33 @@ export const NAV_LINKS = [
   { label: "Why Choose Us", href: "#why-choose-us" },
   { label: "Gallery", href: "#gallery" },
   { label: "Contact", href: "#contact" },
+] as const;
+
+export const HERO_SLIDES = [
+  {
+    id: "interior",
+    image: "/images/hero-store.jpg",
+    alt: "Well-stocked shelves inside Balram Kirana Store, Amdi",
+    caption: "Well-Stocked Daily Essentials",
+  },
+  {
+    id: "storefront",
+    image: "/images/storefront.jpg",
+    alt: "Balram Kirana Store exterior storefront in Amdi, Ambedkar Nagar",
+    caption: "Your Neighbourhood Storefront",
+  },
+  {
+    id: "produce",
+    image: "/images/gallery-produce.jpg",
+    alt: "Fresh seasonal fruits and vegetables at Balram Kirana Store",
+    caption: "Fresh Fruits & Vegetables",
+  },
+  {
+    id: "counter",
+    image: "/images/gallery-counter.jpg",
+    alt: "Friendly service and billing counter at Balram Kirana Store",
+    caption: "Friendly & Helpful Service",
+  },
 ] as const;
 
 export const HERO_FEATURES = [

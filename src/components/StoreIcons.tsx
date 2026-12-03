@@ -24,14 +24,14 @@ export function BrandLogo({ variant = "dark" }: { variant?: "dark" | "light" }) 
           {/* Shopping cart */}
           <path
             d="M7 14H12L16.2 31.2C16.5 32.5 17.7 33.4 19 33.4H35.5C36.8 33.4 37.9 32.5 38.3 31.3L41.5 19.5H14"
-            stroke={isLight ? "#f4e1a1" : "#154923"}
+            stroke={isLight ? "#e5ca7b" : "#0a3622"}
             strokeWidth="2.8"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
           <path
             d="M18 24H39.5M23 19.5V33.4M30 19.5V33.4"
-            stroke={isLight ? "#f4e1a1" : "#154923"}
+            stroke={isLight ? "#e5ca7b" : "#0a3622"}
             strokeWidth="1.8"
             strokeLinecap="round"
           />
@@ -39,27 +39,27 @@ export function BrandLogo({ variant = "dark" }: { variant?: "dark" | "light" }) 
             cx="19.5"
             cy="39"
             r="2.6"
-            fill={isLight ? "#f4e1a1" : "#154923"}
+            fill={isLight ? "#e5ca7b" : "#0a3622"}
           />
           <circle
             cx="34.5"
             cy="39"
             r="2.6"
-            fill={isLight ? "#f4e1a1" : "#154923"}
+            fill={isLight ? "#e5ca7b" : "#0a3622"}
           />
         </svg>
       </div>
       <div className="leading-none">
         <span
           className={`block font-serif font-bold tracking-tight text-[26px] leading-[1.02] ${
-            isLight ? "text-white" : "text-[#144722]"
+            isLight ? "text-white" : "text-[#0a3622]"
           }`}
         >
           Balram
         </span>
         <span
           className={`block font-serif font-bold tracking-tight text-[17px] leading-[1.1] ${
-            isLight ? "text-[#eed58e]" : "text-[#144722]"
+            isLight ? "text-[#e5ca7b]" : "text-[#0f4c2e]"
           }`}
         >
           Kirana Store

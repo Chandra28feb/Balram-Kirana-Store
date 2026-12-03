@@ -2,12 +2,83 @@
 
 import React, { useEffect, useState } from "react";
 import { NAV_LINKS, STORE_INFO } from "@/data/store";
-import { BrandLogo, ClockIcon, LocationPinIcon } from "./StoreIcons";
+import { BrandLogo, ClockIcon } from "./StoreIcons";
+
+interface StoreLiveStatus {
+  isOpen: boolean;
+  currentTime: string;
+  countdownText: string;
+}
+
+const OPEN_SECONDS = 7 * 3600; // 7:00 AM IST
+const CLOSE_SECONDS = 20 * 3600; // 8:00 PM IST
+
+function formatDuration(totalSec: number): string {
+  const hrs = Math.floor(totalSec / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+  if (hrs > 0) {
+    return `${hrs}h ${mins}m ${secs}s`;
+  }
+  return `${mins}m ${secs}s`;
+}
+
+function getStoreLiveStatus(): StoreLiveStatus {
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Kolkata",
+    hour12: false,
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  }).formatToParts(now);
+
+  const getPart = (type: string) =>
+    Number(parts.find((p) => p.type === type)?.value ?? 0);
+
+  const hour = getPart("hour") % 24;
+  const minute = getPart("minute");
+  const second = getPart("second");
+  const totalSeconds = hour * 3600 + minute * 60 + second;
+
+  const currentTime = now
+    .toLocaleTimeString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      hour: "numeric",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true,
+    })
+    .toUpperCase();
+
+  const isOpen = totalSeconds >= OPEN_SECONDS && totalSeconds < CLOSE_SECONDS;
+  const remaining = isOpen
+    ? CLOSE_SECONDS - totalSeconds
+    : totalSeconds < OPEN_SECONDS
+      ? OPEN_SECONDS - totalSeconds
+      : 24 * 3600 - totalSeconds + OPEN_SECONDS;
+
+  return {
+    isOpen,
+    currentTime,
+    countdownText: isOpen
+      ? `Closes in ${formatDuration(remaining)}`
+      : `Opens in ${formatDuration(remaining)}`,
+  };
+}
 
 export function Navbar() {
   const [activeHref, setActiveHref] = useState("#home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [liveStatus, setLiveStatus] = useState<StoreLiveStatus | null>(null);
+
+  useEffect(() => {
+    const updateStatus = () => setLiveStatus(getStoreLiveStatus());
+    updateStatus();
+    const timer = window.setInterval(updateStatus, 1000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,41 +109,64 @@ export function Navbar() {
       }`}
     >
       {/* Top White Info Bar */}
-      <div className="bg-white/95 backdrop-blur-md border-b border-[#e8e3d6]">
+      <div className="bg-white/95 backdrop-blur-md border-b border-[#e5dfd0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <BrandLogo variant="dark" />
-            <div className="hidden md:block h-9 w-px bg-gradient-to-b from-transparent via-[#c9b785] to-transparent" />
-            <p className="hidden md:block text-[13px] leading-[1.35] font-medium text-[#2c3b2e] max-w-[155px]">
+            <div className="hidden md:block h-9 w-px bg-gradient-to-b from-transparent via-[#c59b3b]/60 to-transparent" />
+            <p className="hidden md:block text-[13px] leading-[1.35] font-medium text-[#3d4d42] max-w-[155px]">
               {STORE_INFO.tagline}
             </p>
           </div>
 
-          <div className="hidden lg:flex items-center gap-7 text-[#1c2b1e]">
-            <a
-              href="#contact"
-              className="flex items-center gap-2.5 group rounded-lg px-2 py-1 hover:bg-[#f6f2e7] transition-colors"
+          <div className="hidden lg:flex items-center gap-3 text-[#132018]">
+            {/* 1. Open / Closed Status Badge */}
+            <div
+              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide border ${
+                liveStatus && !liveStatus.isOpen
+                  ? "bg-[#fef2f2] text-[#9f1239] border-[#fecaca]"
+                  : "bg-[#e9f5ee] text-[#0a3622] border-[#bfe2cd]"
+              }`}
             >
-              <span className="w-8 h-8 rounded-full bg-[#eef4eb] text-[#144722] flex items-center justify-center group-hover:scale-105 transition-transform">
-                <LocationPinIcon className="w-4 h-4" />
+              <span
+                className={`w-2 h-2 rounded-full shrink-0 ${
+                  liveStatus && !liveStatus.isOpen
+                    ? "bg-[#dc2626]"
+                    : "bg-[#16a34a] animate-pulse"
+                }`}
+              />
+              <span>
+                {liveStatus
+                  ? liveStatus.isOpen
+                    ? "Open Now"
+                    : "Closed"
+                  : STORE_INFO.hoursLabel}
               </span>
-              <div className="text-[13px] leading-[1.35]">
-                <p className="font-semibold text-[#1c2b1e]">
-                  {STORE_INFO.addressLine1}
-                </p>
-                <p className="text-[#4a594c]">{STORE_INFO.addressLine2}</p>
-              </div>
-            </a>
+            </div>
 
-            <div className="flex items-center gap-2.5 px-2 py-1">
-              <span className="w-8 h-8 rounded-full bg-[#eef4eb] text-[#144722] flex items-center justify-center">
-                <ClockIcon className="w-4 h-4" />
+            {/* 2. Separate Closes In / Opens In Countdown */}
+            <div
+              className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-1.5 tabular-nums leading-tight ${
+                liveStatus && !liveStatus.isOpen
+                  ? "bg-[#fef2f2]/70 border-[#fecaca]"
+                  : "bg-[#f8f6f1] border-[#e5dfd0]"
+              }`}
+            >
+              <span className="w-7 h-7 rounded-lg bg-white border border-[#e5dfd0] text-[#0a3622] flex items-center justify-center shrink-0">
+                <ClockIcon className="w-3.5 h-3.5" />
               </span>
-              <div className="text-[13px] leading-[1.35]">
-                <p className="font-semibold text-[#1c2b1e]">
-                  {STORE_INFO.hoursLabel}
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-[#9e7a28]">
+                  {liveStatus && !liveStatus.isOpen ? "Opens In" : "Closes In"}
                 </p>
-                <p className="text-[#4a594c]">{STORE_INFO.hoursTime}</p>
+                <p className="text-[13.5px] font-bold text-[#0a3622] tracking-tight">
+                  {liveStatus
+                    ? liveStatus.countdownText.replace(
+                        /^(Closes in|Opens in)\s+/,
+                        ""
+                      )
+                    : "7 AM – 8 PM"}
+                </p>
               </div>
             </div>
           </div>
@@ -81,7 +175,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-[#144722] hover:bg-[#f2ede0] transition-colors focus:outline-none"
+            className="md:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl text-[#0a3622] bg-[#f8f6f1] border border-[#e5dfd0] hover:bg-[#efeae0] transition-colors focus:outline-none focus:ring-2 focus:ring-[#0a3622]"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -111,8 +205,8 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Luxury Forest Green Navigation Bar */}
-      <nav className="bg-[#0f3f1d]/95 backdrop-blur-md text-white border-b border-[#eed58e]/20">
+      {/* Deep Emerald Luxury Navigation Bar */}
+      <nav className="bg-[#0a3622]/95 backdrop-blur-md text-white border-b border-[#e5ca7b]/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="hidden md:flex items-center justify-center gap-2 lg:gap-4 py-2">
             {NAV_LINKS.map((link) => {
@@ -124,8 +218,8 @@ export function Navbar() {
                   onClick={() => setActiveHref(link.href)}
                   className={`px-4 py-1.5 rounded-full text-[13.5px] tracking-wide transition-all duration-300 ${
                     isActive
-                      ? "bg-gradient-to-r from-[#f1dc9b] to-[#e4c46d] text-[#10381b] font-semibold shadow-sm"
-                      : "text-white/90 hover:text-[#eed58e] hover:bg-white/10 font-medium"
+                      ? "bg-gradient-to-r from-[#e5ca7b] to-[#c59b3b] text-[#082b1b] font-semibold shadow-sm"
+                      : "text-white/90 hover:text-[#e5ca7b] hover:bg-white/10 font-medium"
                   }`}
                 >
                   {link.label}
@@ -136,7 +230,7 @@ export function Navbar() {
 
           {/* Mobile Drawer */}
           {mobileMenuOpen && (
-            <div className="md:hidden py-3 space-y-1 border-t border-white/15">
+            <div className="md:hidden py-3 space-y-1.5 border-t border-white/15">
               {NAV_LINKS.map((link) => {
                 const isActive = activeHref === link.href;
                 return (
@@ -147,20 +241,29 @@ export function Navbar() {
                       setActiveHref(link.href);
                       setMobileMenuOpen(false);
                     }}
-                    className={`block px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    className={`flex items-center min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                       isActive
-                        ? "bg-[#eed58e] text-[#124822] font-semibold"
-                        : "text-white hover:bg-white/10"
+                        ? "bg-gradient-to-r from-[#e5ca7b] to-[#c59b3b] text-[#082b1b] font-semibold"
+                        : "text-white/95 hover:bg-white/10"
                     }`}
                   >
                     {link.label}
                   </a>
                 );
               })}
-              <div className="pt-2.5 mt-2 border-t border-white/15 px-3.5 text-xs text-white/85 space-y-1">
+              <div className="pt-3 mt-2 border-t border-white/15 px-4 text-xs text-white/85 space-y-1 tabular-nums">
                 <p>{STORE_INFO.shortAddress}</p>
-                <p>
-                  {STORE_INFO.hoursLabel}: {STORE_INFO.hoursTime}
+                <p className="text-[#e5ca7b] font-medium flex items-center gap-1.5">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                      liveStatus && !liveStatus.isOpen
+                        ? "bg-[#f87171]"
+                        : "bg-[#84cc16]"
+                    }`}
+                  />
+                  {liveStatus
+                    ? `${liveStatus.isOpen ? "Open Now" : "Closed"} • ${liveStatus.countdownText}`
+                    : `${STORE_INFO.hoursLabel}: ${STORE_INFO.hoursTime}`}
                 </p>
               </div>
             </div>

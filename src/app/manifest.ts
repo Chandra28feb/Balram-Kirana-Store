@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: `${STORE_INFO.tagline} — ${STORE_INFO.shortAddress}`,
     start_url: "/",
     display: "standalone",
-    background_color: "#faf7f0",
-    theme_color: "#124822",
+    background_color: "#f8f6f1",
+    theme_color: "#0a3622",
     icons: [
       {
         src: "/favicon.ico",

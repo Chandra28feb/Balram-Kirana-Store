@@ -18,7 +18,8 @@ const plusJakarta = Plus_Jakarta_Sans({
 const seoTitle =
   "Balram Kirana Store | Grocery & Daily Essentials in Amdi, Ambedkar Nagar, UP";
 const seoDescription =
-  "Balram Kirana Store in Village & Post Amdi, District Ambedkar Nagar, Uttar Pradesh – 224139. Your trusted neighbourhood grocery shop for atta, rice, dals, spices, cooking oil, dairy, fresh produce, personal care, and household essentials. Open daily 7:00 AM – 8:00 PM.";
+  "Balram Kirana Store in Ghatamtar, Village & Post Amdi, District Ambedkar Nagar, Uttar Pradesh – 224139 (near Smart Kisan Nursery, Nut Basti, Govind Sahab Mandir & Dadhi Chauk). Your trusted neighbourhood grocery shop for atta, rice, dals, spices, cooking oil, dairy, fresh produce, personal care, and household essentials. Open daily 7:00 AM – 8:00 PM.";
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
 export const metadata: Metadata = {
   metadataBase: new URL(STORE_INFO.siteUrl),
@@ -27,12 +28,26 @@ export const metadata: Metadata = {
     template: "%s | Balram Kirana Store",
   },
   description: seoDescription,
+  applicationName: STORE_INFO.fullName,
+  category: "Grocery Store",
   keywords: [
     "Balram Kirana Store",
+    "Balram Kirana Store Amdi",
+    "Balram Kirana Store Ghatamtar",
+    "Balram Kirana Store Ambedkar Nagar",
+    "Balram General Store",
+    "Balram Kirana Store Uttar Pradesh",
+    "Kirana Store in Ghatamtar",
+    "Kirana Store near Smart Kisan Nursury",
+    "Kirana Store near Smart Kisan Nursery",
+    "Kirana Store near Nut Basti",
+    "Kirana Store near Govind Sahab Mandir",
+    "Kirana Store near Dadhi Chauk",
     "Kirana Store Amdi",
     "Grocery Store Amdi",
     "Kirana Store Ambedkar Nagar",
     "General Store Amdi 224139",
+    "Kirana Shop near Amdi",
     "Neighbourhood Grocery Shop Ambedkar Nagar",
     "Daily Essentials Amdi UP",
     "Atta Rice Dal Spices Ambedkar Nagar",
@@ -77,6 +92,13 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
+  ...(googleVerification
+    ? {
+        verification: {
+          google: googleVerification,
+        },
+      }
+    : {}),
   other: {
     "geo.region": "IN-UP",
     "geo.placename": "Amdi, Ambedkar Nagar, Uttar Pradesh",
@@ -91,7 +113,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${lora.variable} ${plusJakarta.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-[#faf7f0] text-[#18261a] font-sans selection:bg-[#144b24] selection:text-[#f2da95]">
+      <body className="min-h-screen bg-[#f8f6f1] text-[#132018] font-sans selection:bg-[#0a3622] selection:text-[#e5ca7b]">
         {children}
       </body>
     </html>
